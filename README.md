@@ -47,9 +47,8 @@ Each row is one session, so a day with two sessions has two rows.
 
 If time allows, the analysis can be enriched with other personal data that has already been recorded (no new data collection during the semester):
 
-- **Apple Health / Apple Watch:** workout duration, heart rate, step count and sleep, to see not only *whether* I trained but *how* the training went
+- **Apple Health (iPhone):** daily step count, to compare overall activity on training and non-training days
 - **Spotify listening history:** what I listen to on training days, and whether music tempo relates to how often or how long I train
-- **Ramadan period and religious holidays:** whether fasting periods and holiday weeks change my training routine
 
 ## Repository Structure
 
