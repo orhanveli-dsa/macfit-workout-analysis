@@ -19,9 +19,9 @@ As a university student, I noticed my workout routine seems to fall apart at cer
 
 Each row is one session, so a day with two sessions has two rows.
 
-**Information:** 147 sessions over 123 active days, 133 regional training sessions at the gym and 14 outdoor runs.
+**Snapshot:** 147 sessions over 123 active days, 133 regional training sessions at the gym and 14 outdoor runs.
 
-**Limitations:** The app shows only the date and type of each session. It does not record duration, time of day or intensity, so the analysis focuses on **frequency and timing**.
+**Limitations:** The app does not record the intensity of each session, so the analysis focuses on **frequency and timing**.
 
 **Planned enrichment data (public):**
 - Sabancı University academic calendar (exam weeks, breaks)
