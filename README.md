@@ -21,7 +21,7 @@ All data is personal and covers **December 1, 2025 – November 30, 2026**.
 
 1. **Workout history:** The MacFit app shows a monthly calendar with an icon for each session (gym training or outdoor run). I took screenshots of all 12 months and transcribed every session into a CSV file, one row per session.
 2. **Exams and quizzes:** I listed the dates of all my midterms, finals and quizzes for Fall 2025, Spring 2026 and Fall 2026 from my course records, together with the course code and exam type.
-3. **Special periods:** I added longer periods that could affect my routine: a summer internship (every weekday) and a vacation abroad.
+3. **Special periods:** I added my summer internship (every weekday), a longer period that could affect my routine.
 
 No new data is collected during the semester; everything was already recorded before the project started.
 
@@ -33,7 +33,7 @@ All files live in [`data/`](data/).
 |---|---|
 | [`macfit_workouts.csv`](data/macfit_workouts.csv) | My MacFit workout history, Dec 2025 – Nov 2026, transcribed from the app's calendar view. One row per session: `date`, `weekday`, `location` (`gym` / `outdoor`), `activity` (`regional_training` / `run`). |
 | [`academic_events.csv`](data/academic_events.csv) | My exams (`midterm`, `final`, `exam`) and quizzes over the same period: `date`, `weekday`, `event_type`, `course`. |
-| [`periods.csv`](data/periods.csv) | Longer periods: a summer internship and a vacation. The vacation is excluded from the test, since it is neither an exam period nor a normal day. |
+| [`periods.csv`](data/periods.csv) | Longer periods: my summer internship (start date, end date, type). |
 
 **Information:** 147 sessions over 123 active days, 133 regional training sessions at the gym and 14 outdoor runs.
 
@@ -57,12 +57,12 @@ python analysis/hypothesis_test.py
 
 | Window | Exam-period days | Trained (exam) | Normal days | Trained (normal) | p (Fisher) |
 |---|---|---|---|---|---|
-| 3 days | 44 | 9.1% | 316 | 37.7% | 0.00005 |
-| 5 days | 56 | 16.1% | 304 | 37.5% | 0.001 |
-| **7 days** | **67** | **14.9%** | **293** | **38.6%** | **0.0001** |
-| 10 days | 79 | 16.5% | 281 | 39.1% | 0.00008 |
+| 3 days | 44 | 9.1% | 321 | 37.1% | 0.00007 |
+| 5 days | 56 | 16.1% | 309 | 36.9% | 0.001 |
+| **7 days** | **67** | **14.9%** | **298** | **37.9%** | **0.0001** |
+| 10 days | 79 | 16.5% | 286 | 38.5% | 0.0001 |
 
-- **Weekly check:** 1.31 active days per week in exam weeks vs. 2.68 in normal weeks (p = 0.002).
+- **Weekly check:** 1.31 active days per week in exam weeks vs. 2.65 in normal weeks (p = 0.002).
 - **Conclusion:** **H0 is rejected.** I train significantly less during exam periods, and the result holds for every window size.
 
 **Additional observations**
@@ -76,7 +76,7 @@ python analysis/hypothesis_test.py
 ├── data/
 │   ├── macfit_workouts.csv    # personal workout log
 │   ├── academic_events.csv    # exams and quizzes
-│   └── periods.csv            # internship and vacation
+│   └── periods.csv            # summer internship
 ├── analysis/
 │   └── hypothesis_test.py     # H0 test, sensitivity analysis, weekly check
 ├── requirements.txt
