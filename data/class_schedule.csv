@@ -1,0 +1,15 @@
+weekday,course,section,crn,type,start,end,location
+Monday,DSA 201,0,12641,lecture,08:40,10:30,UC G030
+Monday,DSA 210,B,12656,lecture,10:40,12:30,FASS G062
+Monday,IE 430,0,10504,lecture,12:40,13:30,FENS G035
+Tuesday,IE 305,A,11181,lecture,10:40,12:30,FASS G018
+Tuesday,ACC 301,0,10004,lecture,13:40,16:30,FMAN L018
+Tuesday,DSA 210R,D,12660,recitation,17:40,18:30,FENS G035
+Wednesday,DSA 210,B,12656,lecture,10:40,11:30,UC G030
+Wednesday,IE 430,0,10504,lecture,11:40,13:30,FASS G022
+Wednesday,DSA 201,0,12641,lecture,14:40,15:30,FENS G077
+Wednesday,ENS 491R,B,13714,recitation,17:40,19:30,TBA
+Thursday,DSA 201R,B1,12647,recitation,08:40,10:30,FMAN G060
+Thursday,IE 305,A,11181,lecture,12:40,13:30,FASS G018
+Thursday,ORG 404,0,11014,lecture,15:40,18:30,FENS G077
+Friday,IE 305R,A1,10702,recitation,10:40,12:30,FMAN G060
