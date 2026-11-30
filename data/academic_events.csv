@@ -1,7 +1,7 @@
 date,weekday,event_type,course
 2025-12-05,Friday,quiz,IE312
-2025-12-07,Sunday,exam,IE312
-2025-12-10,Wednesday,exam,IE304
+2025-12-07,Sunday,midterm,IE312
+2025-12-10,Wednesday,midterm,IE304
 2025-12-12,Friday,quiz,IE312
 2025-12-19,Friday,quiz,IE312
 2026-01-05,Monday,final,IE312
