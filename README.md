@@ -21,7 +21,7 @@ Each row is one session, so a day with two sessions has two rows.
 
 **Snapshot:** 147 sessions over 123 active days, 133 regional training sessions at the gym and 14 outdoor runs.
 
-**Limitations:** The app does not record the intensity of each session, so the analysis focuses on **frequency and timing**.
+**Limitations:** The app shows only the date and type of each session. It does not record duration, time of day or intensity, so the analysis focuses on **frequency and timing**.
 
 **Planned enrichment data (public):**
 - Sabancı University academic calendar (exam weeks, breaks)
@@ -42,12 +42,6 @@ Each row is one session, so a day with two sessions has two rows.
 - Compare training frequency across periods with statistical tests
 - Join with weather data to model the chance of an outdoor run
 - Visualize the year as a calendar heatmap, annotated with exams and holidays
-
-## Possible Extensions
-
-If time allows, the analysis can be enriched with other personal data that has already been recorded (no new data collection during the semester):
-
-- **Spotify listening history:** what I listen to on training days, and whether music tempo relates to how often or how long I train
 
 ## Repository Structure
 
