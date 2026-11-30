@@ -4,6 +4,11 @@ date,weekday,event_type,course
 2025-12-10,Wednesday,exam,IE304
 2025-12-12,Friday,quiz,IE312
 2025-12-19,Friday,quiz,IE312
+2026-01-05,Monday,final,IE312
+2026-01-06,Tuesday,final,MATH204
+2026-01-07,Wednesday,final,IE304
+2026-01-09,Friday,final,FIN403
+2026-01-11,Sunday,final,FIN401
 2026-05-21,Thursday,exam,PSY201
 2026-06-03,Wednesday,final,MATH306
 2026-06-03,Wednesday,final,SPS303
