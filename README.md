@@ -45,6 +45,9 @@ All files live in [`data/`](data/).
 2. Compare the share of days I trained in each group with a one-sided **Fisher's exact test**, and confirm it with a **permutation test**.
 3. **Sensitivity analysis:** repeat the test with 3, 5, 7 and 10-day windows to check that the result does not depend on the window choice.
 4. **Weekly check:** days are not fully independent, so also compare active days per week in exam weeks vs. normal weeks with a one-sided **Mann-Whitney U test**.
+5. **Secondary analyses:** check whether other busy periods have the same effect, using only days outside exam periods:
+   - *Quizzes:* all quizzes fall on Fridays, so quiz Fridays are compared with other Fridays (Fisher's exact test).
+   - *Internship:* full weeks during the internship are compared with other full weeks (Mann-Whitney U test).
 
 To reproduce:
 
@@ -69,6 +72,17 @@ The study period is set in [`analysis/common.py`](analysis/common.py) (`START`, 
 - **Weekly check:** 1.65 active days per week in exam weeks vs. 2.75 in normal weeks (p = 0.006).
 - **Conclusion:** **H0 is rejected.** I train significantly less during exam periods, and the result holds for every window size.
 
+**Secondary analyses** (outside exam periods, one-sided tests for *less* training)
+
+| Comparison | Group | Other days / weeks | p |
+|---|---|---|---|
+| Quiz Fridays vs. other Fridays | 37.5% of 8 days | 43.2% of 37 days | 0.54 |
+| Internship weeks vs. other weeks | 2.43 active days/week (7 weeks) | 2.81 active days/week (31 weeks) | 0.25 |
+
+Neither difference is significant. Quizzes and the internship come with at most a small drop, while exam periods cut my training roughly in half. The samples here are small (8 quiz days, 7 internship weeks), so these results show no clear effect rather than proving there is none.
+
+**Additional observation:** in the first three days after an exam period ends, I train on 47% of days, more than on normal days (39%).
+
 *Results above use data through December 18, 2026 and will be updated once the study period reaches January 8, 2027.*
 
 ## Figures
@@ -82,11 +96,6 @@ The long gray stretches line up with exam weeks (orange outlines), especially th
 ![Share of days trained before, during and after exam periods](figures/around_exams.png)
 
 Exams that are at most 7 days apart are grouped into one exam period. Training drops the closer an exam gets, is almost zero during exams, and jumps back above my normal rate in the first three days after the last exam.
-
-**Additional observations**
-- In the first three days after an exam period ends, I train on 47% of days, more than on normal days (39%).
-- Weekly quizzes do not reduce my training, only exams do.
-- My summer internship (every weekday) did not reduce my training either, so the drop is linked to exams rather than to being busy in general.
 
 ## Repository Structure
 
