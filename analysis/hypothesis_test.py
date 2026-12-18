@@ -8,47 +8,16 @@ Run from the repository root:
     python analysis/hypothesis_test.py
 """
 
-import csv
 import random
-from datetime import date, timedelta
-from pathlib import Path
+from datetime import timedelta
 
 from scipy.stats import fisher_exact, mannwhitneyu
 
-DATA = Path(__file__).resolve().parent.parent / "data"
-START, END = date(2025, 12, 1), date(2026, 11, 30)
-EXAM_TYPES = {"midterm", "final", "exam"}
-MAIN_WINDOW = 7          # exam day + 7 days before it
+from common import END, MAIN_WINDOW, START, all_days, exam_window, load_data
+
 SENSITIVITY_WINDOWS = [3, 5, 7, 10]
 N_PERMUTATIONS = 20_000
 ALPHA = 0.05
-
-
-def read_csv(name):
-    with open(DATA / name, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
-
-
-def load_data():
-    workout_days = {date.fromisoformat(r["date"]) for r in read_csv("macfit_workouts.csv")}
-    exam_days = [date.fromisoformat(r["date"]) for r in read_csv("academic_events.csv")
-                 if r["event_type"] in EXAM_TYPES]
-    excluded = set()  # vacations are neither exam periods nor normal days
-    for r in read_csv("periods.csv"):
-        if r["period_type"] == "vacation":
-            d, end = date.fromisoformat(r["start_date"]), date.fromisoformat(r["end_date"])
-            while d <= end:
-                excluded.add(d)
-                d += timedelta(days=1)
-    return workout_days, exam_days, excluded
-
-
-def all_days():
-    return [START + timedelta(days=i) for i in range((END - START).days + 1)]
-
-
-def exam_window(exam_days, window):
-    return {e - timedelta(days=k) for e in exam_days for k in range(window + 1)}
 
 
 def daily_test(workout_days, exam_days, excluded, window, seed=0):
@@ -100,6 +69,7 @@ def weekly_test(workout_days, exam_days, excluded, window):
 def main():
     workout_days, exam_days, excluded = load_data()
 
+    print(f"Study period: {START} to {END}\n")
     print("Daily test (one-sided, H1: exam rate < normal rate)")
     print(f"{'window':>6} {'exam days':>9} {'exam rate':>9} {'normal days':>11} "
           f"{'normal rate':>11} {'p (Fisher)':>11} {'p (perm.)':>10}")
