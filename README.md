@@ -17,13 +17,13 @@ An **exam period** is defined as each exam day plus the 7 days before it. Signif
 
 ## Data Collection
 
-All data is personal and covers **December 1, 2025 – November 30, 2026**.
+All data is personal. The study period starts on **December 1, 2025** and currently runs to **December 18, 2026**; it will be extended to **January 8, 2027** so that my Fall 2026 finals are included.
 
-1. **Workout history:** The MacFit app shows a monthly calendar with an icon for each session (gym training or outdoor run). I took screenshots of all 12 months and transcribed every session into a CSV file, one row per session.
+1. **Workout history:** The MacFit app shows a monthly calendar with an icon for each session (gym training or outdoor run). I took a screenshot of each month and transcribed every session into a CSV file, one row per session.
 2. **Exams and quizzes:** I listed the dates of all my midterms, finals and quizzes for Fall 2025, Spring 2026 and Fall 2026 from my course records, together with the course code and exam type.
 3. **Special periods:** I added my summer internship (every weekday), a longer period that could affect my routine.
 
-No new data is collected during the semester; everything was already recorded before the project started.
+The data up to November 30, 2026 was already recorded before the project started. December 2026 and early January 2027 are added afterwards from the same app; the app logs every check-in automatically, so I do not change how I train or record anything by hand.
 
 ## Data
 
@@ -31,17 +31,17 @@ All files live in [`data/`](data/).
 
 | File | Content |
 |---|---|
-| [`macfit_workouts.csv`](data/macfit_workouts.csv) | My MacFit workout history, Dec 2025 – Nov 2026, transcribed from the app's calendar view. One row per session: `date`, `weekday`, `location` (`gym` / `outdoor`), `activity` (`regional_training` / `run`). |
+| [`macfit_workouts.csv`](data/macfit_workouts.csv) | My MacFit workout history, transcribed from the app's calendar view. One row per session: `date`, `weekday`, `location` (`gym` / `outdoor`), `activity` (`regional_training` / `run`). |
 | [`academic_events.csv`](data/academic_events.csv) | My exams (`midterm`, `final`, `exam`) and quizzes over the same period: `date`, `weekday`, `event_type`, `course`. |
 | [`periods.csv`](data/periods.csv) | Longer periods: my summer internship (start date, end date, type). |
 
-**Information:** 147 sessions over 123 active days, 133 regional training sessions at the gym and 14 outdoor runs.
+**Information:** 158 sessions over 134 active days, 143 regional training sessions at the gym and 15 outdoor runs (through December 18, 2026).
 
 **Limitations:** The app does not record the intensity of each session, so the analysis focuses on **frequency and timing**. The gym is close to both my home and campus, so access to it did not change during the year.
 
 ## Method
 
-1. Label every day from Dec 1, 2025 to Nov 30, 2026 as *exam period* or *normal day*.
+1. Label every day of the study period as *exam period* or *normal day*.
 2. Compare the share of days I trained in each group with a one-sided **Fisher's exact test**, and confirm it with a **permutation test**.
 3. **Sensitivity analysis:** repeat the test with 3, 5, 7 and 10-day windows to check that the result does not depend on the window choice.
 4. **Weekly check:** days are not fully independent, so also compare active days per week in exam weeks vs. normal weeks with a one-sided **Mann-Whitney U test**.
@@ -50,23 +50,41 @@ To reproduce:
 
 ```bash
 pip install -r requirements.txt
-python analysis/hypothesis_test.py
+cd analysis
+python hypothesis_test.py   # statistical tests
+python make_figures.py      # figures in figures/
 ```
+
+The study period is set in [`analysis/common.py`](analysis/common.py) (`START`, `END`).
 
 ## Results
 
 | Window | Exam-period days | Trained (exam) | Normal days | Trained (normal) | p (Fisher) |
 |---|---|---|---|---|---|
-| 3 days | 44 | 9.1% | 321 | 37.1% | 0.00007 |
-| 5 days | 56 | 16.1% | 309 | 36.9% | 0.001 |
-| **7 days** | **67** | **14.9%** | **298** | **37.9%** | **0.0001** |
-| 10 days | 79 | 16.5% | 286 | 38.5% | 0.0001 |
+| 3 days | 48 | 10.4% | 335 | 38.5% | 0.00004 |
+| 5 days | 62 | 19.4% | 321 | 38.0% | 0.003 |
+| **7 days** | **75** | **18.7%** | **308** | **39.0%** | **0.0005** |
+| 10 days | 90 | 21.1% | 293 | 39.2% | 0.0009 |
 
-- **Weekly check:** 1.31 active days per week in exam weeks vs. 2.65 in normal weeks (p = 0.002).
+- **Weekly check:** 1.65 active days per week in exam weeks vs. 2.75 in normal weeks (p = 0.006).
 - **Conclusion:** **H0 is rejected.** I train significantly less during exam periods, and the result holds for every window size.
 
+*Results above use data through December 18, 2026 and will be updated once the study period reaches January 8, 2027.*
+
+## Figures
+
+![Calendar of every day in the study period](figures/calendar.png)
+
+The long gray stretches line up with exam weeks (orange outlines), especially the finals in January and June 2026 and the midterms in November 2026.
+
+![Share of days trained in exam periods vs. normal days](figures/exam_vs_normal.png)
+
+![Share of days trained before, during and after exam periods](figures/around_exams.png)
+
+Exams that are at most 7 days apart are grouped into one exam period. Training drops the closer an exam gets, is almost zero during exams, and jumps back above my normal rate in the first three days after the last exam.
+
 **Additional observations**
-- I usually return to the gym the day after an exam ends.
+- In the first three days after an exam period ends, I train on 47% of days, more than on normal days (39%).
 - Weekly quizzes do not reduce my training, only exams do.
 - My summer internship (every weekday) did not reduce my training either, so the drop is linked to exams rather than to being busy in general.
 
@@ -78,7 +96,10 @@ python analysis/hypothesis_test.py
 │   ├── academic_events.csv    # exams and quizzes
 │   └── periods.csv            # summer internship
 ├── analysis/
-│   └── hypothesis_test.py     # H0 test, sensitivity analysis, weekly check
+│   ├── common.py              # study period and data loading
+│   ├── hypothesis_test.py     # H0 test, sensitivity analysis, weekly check
+│   └── make_figures.py        # figures for this README
+├── figures/                   # generated charts
 ├── requirements.txt
 └── README.md
 ```
