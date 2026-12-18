@@ -13,7 +13,9 @@ from datetime import timedelta
 
 from scipy.stats import fisher_exact, mannwhitneyu
 
-from common import END, MAIN_WINDOW, START, all_days, exam_window, load_data
+from datetime import date
+
+from common import END, MAIN_WINDOW, START, all_days, exam_window, load_data, read_csv
 
 SENSITIVITY_WINDOWS = [3, 5, 7, 10]
 N_PERMUTATIONS = 20_000
@@ -66,6 +68,51 @@ def weekly_test(workout_days, exam_days, excluded, window):
     return exam_weeks, normal_weeks, p
 
 
+# ---------------------------------------------------------------------------
+# Secondary analyses: do other busy periods have the same effect as exams?
+# Both compare against normal days only, so exam periods do not drive the result.
+# ---------------------------------------------------------------------------
+
+def quiz_test(workout_days, exam_days, excluded):
+    """All quizzes are on Fridays, so compare quiz Fridays with other Fridays (outside exam periods)."""
+    quiz_days = {date.fromisoformat(r["date"]) for r in read_csv("academic_events.csv")
+                 if r["event_type"] == "quiz"}
+    in_window = exam_window(exam_days, MAIN_WINDOW)
+    fridays = [d for d in all_days()
+               if d.weekday() == 4 and d not in in_window and d not in excluded]
+    quiz = [d for d in fridays if d in quiz_days]
+    other = [d for d in fridays if d not in quiz_days]
+    tq, to = sum(d in workout_days for d in quiz), sum(d in workout_days for d in other)
+    _, p = fisher_exact([[tq, len(quiz) - tq], [to, len(other) - to]], alternative="less")
+    return len(quiz), tq / len(quiz), len(other), to / len(other), p
+
+
+def internship_test(workout_days, exam_days, excluded):
+    """Active days per week during the internship vs. other weeks (weeks touching an exam period left out)."""
+    periods = [r for r in read_csv("periods.csv") if r["period_type"] == "internship"]
+    intern = set()
+    for r in periods:
+        d, end = date.fromisoformat(r["start_date"]), date.fromisoformat(r["end_date"])
+        while d <= end:
+            intern.add(d)
+            d += timedelta(days=1)
+    in_window = exam_window(exam_days, MAIN_WINDOW)
+    week_start = START - timedelta(days=START.weekday())
+    intern_weeks, other_weeks = [], []
+    while week_start <= END:
+        week = [week_start + timedelta(days=i) for i in range(7)]
+        week = [d for d in week if START <= d <= END]
+        if (len(week) == 7 and not any(d in in_window or d in excluded for d in week)):
+            active = sum(d in workout_days for d in week)
+            if all(d in intern for d in week):
+                intern_weeks.append(active)
+            elif not any(d in intern for d in week):
+                other_weeks.append(active)
+        week_start += timedelta(days=7)
+    _, p = mannwhitneyu(intern_weeks, other_weeks, alternative="less")
+    return intern_weeks, other_weeks, p
+
+
 def main():
     workout_days, exam_days, excluded = load_data()
 
@@ -88,6 +135,17 @@ def main():
     main_p = daily_test(workout_days, exam_days, excluded, MAIN_WINDOW)["p_fisher"]
     verdict = "Reject H0" if main_p < ALPHA else "Fail to reject H0"
     print(f"\nConclusion (alpha = {ALPHA}, {MAIN_WINDOW}-day window): {verdict}")
+
+    print("\nSecondary: quiz Fridays vs. other Fridays, outside exam periods "
+          "(Fisher, one-sided, H1: less training on quiz days)")
+    nq, rq, no, ro, pq = quiz_test(workout_days, exam_days, excluded)
+    print(f"quiz Fridays: {nq}, trained {rq:.1%} | other Fridays: {no}, trained {ro:.1%} | p = {pq:.2g}")
+
+    print("\nSecondary: internship weeks vs. other weeks, outside exam periods "
+          "(Mann-Whitney U, one-sided, H1: less training during the internship)")
+    iw, ow, pi = internship_test(workout_days, exam_days, excluded)
+    print(f"internship weeks: {len(iw)}, mean {sum(iw) / len(iw):.2f} active days/week | "
+          f"other weeks: {len(ow)}, mean {sum(ow) / len(ow):.2f} | p = {pi:.2g}")
 
 
 if __name__ == "__main__":
